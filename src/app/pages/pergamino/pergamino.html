@@ -1,0 +1,66 @@
+<div class="wrap">
+  <div class="panel">
+    <h1>Archivo Sagrado de Hyrule</h1>
+    <p class="muted">
+      Redacta un pergamino oficial. La previsualización se actualiza mientras escribes.
+    </p>
+
+    <form [formGroup]="form" class="form">
+      <div class="row">
+        <label>
+          Código del Pergamino (HYR-0001)
+          <input type="text" formControlName="codigo" placeholder="HYR-0001" />
+          <small class="err" *ngIf="f.codigo.touched && f.codigo.invalid">
+            Formato obligatorio: HYR-0000
+          </small>
+        </label>
+
+        <label>
+          Rareza
+          <select formControlName="rango">
+            <option value="COMUN">Común</option>
+            <option value="RARO">Raro</option>
+            <option value="EPICO">Épico</option>
+            <option value="SAGRADO">Sagrado (Trifuerza)</option>
+          </select>
+          
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Remitente
+          <input type="text" formControlName="encargado" placeholder="Consejo de Hyrule" />
+          <small class="err" *ngIf="f.encargado.touched && f.encargado.invalid">
+            Mínimo 3 caracteres.
+          </small>
+        </label>
+
+        
+      </div>
+
+      <label>
+        Contenido del Pergamino (texto largo)
+        <textarea formControlName="objetivo" rows="7"></textarea>
+        <small class="err" *ngIf="f.objetivo.touched && f.objetivo.invalid">
+          Mínimo 20 caracteres (máximo 4000).
+        </small>
+      </label>
+
+      <div class="actions">
+        <button type="button" (click)="generarYDescargar()" [disabled]="form.invalid">
+          Generar y Descargar Pergamino (PDF)
+        </button>
+
+        <span class="badge ok" *ngIf="form.valid">Listo</span>
+        <span class="badge warn" *ngIf="form.invalid">⚠️ Revisa campos</span>
+      </div>
+    </form>
+  </div>
+
+  <div class="viewer">
+    <h2>Previsualización</h2>
+    <iframe *ngIf="previewUrl" [src]="previewUrl" width="100%" height="720"></iframe>
+    <p class="muted" *ngIf="!previewUrl">Generando previsualización…</p>
+  </div>
+</div>

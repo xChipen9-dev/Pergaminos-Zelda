@@ -1,11 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { PergaminoComponent } from './pages/pergamino/pergamino';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [PergaminoComponent],
+  template: `<app-pergamino />`,
 })
-export class App {
-  protected readonly title = signal('pergaminos-mision');
-}
+export class AppComponent {}
